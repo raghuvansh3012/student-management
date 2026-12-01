@@ -26,16 +26,15 @@ student-management/
 ├── pom.xml
 ├── README.md
 ├── .gitignore
-├── experiments/                                      # Categorized experiment folders (Exp 1–9)
-│   ├── Experiment-01-Setup/
-│   ├── Experiment-02-Basic-REST-API/
-│   ├── Experiment-03-In-Memory-CRUD/
-│   ├── Experiment-04-MySQL-JPA/
-│   ├── Experiment-05-JPA-Queries-Pagination-Sorting/
-│   ├── Experiment-06-One-to-Many-Student-Course/
-│   ├── Experiment-07-Validation-Exception-Handling/
-│   ├── Experiment-08-cURL-and-MockMvc-Testing/
-│   └── Experiment-09-Spring-Security-Basic-Auth/
+├── Experiment-01-Setup/                              # Exp 1: Project setup & properties
+├── Experiment-02-Basic-REST-API/                     # Exp 2: HelloController & Student POJO
+├── Experiment-03-In-Memory-CRUD/                     # Exp 3: ArrayList CRUD endpoints
+├── Experiment-04-MySQL-JPA/                          # Exp 4: MySQL & Spring Data JPA
+├── Experiment-05-JPA-Queries-Pagination-Sorting/     # Exp 5: Derived queries, Pageable, Sort
+├── Experiment-06-One-to-Many-Student-Course/         # Exp 6: Student <-> Course relationship
+├── Experiment-07-Validation-Exception-Handling/      # Exp 7: @Valid & GlobalExceptionHandler
+├── Experiment-08-cURL-and-MockMvc-Testing/           # Exp 8: SQL migration & MockMvc tests
+├── Experiment-09-Spring-Security-Basic-Auth/         # Exp 9: SecurityConfig & HTTP Basic Auth
 └── src/                                              # Complete integrated Spring Boot project
     ├── main/
     │   ├── java/com/example/ucs067/studentmanagement/
@@ -66,15 +65,15 @@ student-management/
 
 | Experiment | Folder | What Was Implemented |
 |---|---|---|
-| **Exp 1** | [Experiment-01-Setup](./experiments/Experiment-01-Setup) | Initialized Maven project with Spring Web & DevTools, configured `server.port=8081` and Git repository. |
-| **Exp 2** | [Experiment-02-Basic-REST-API](./experiments/Experiment-02-Basic-REST-API) | Created `Student` POJO and `HelloController` exposing `/hello`, `/student`, and `/students`. |
-| **Exp 3** | [Experiment-03-In-Memory-CRUD](./experiments/Experiment-03-In-Memory-CRUD) | Added `GET`, `POST`, `PUT`, and `DELETE` endpoints with `@PathVariable`, `@RequestBody`, and `ResponseEntity` status handling. |
-| **Exp 4** | [Experiment-04-MySQL-JPA](./experiments/Experiment-04-MySQL-JPA) | Connected MySQL (`studentdb`), converted `Student` to a `@Entity` mapped to `students`, created `StudentRepository`, and persisted CRUD operations to MySQL. |
-| **Exp 5** | [Experiment-05-JPA-Queries-Pagination-Sorting](./experiments/Experiment-05-JPA-Queries-Pagination-Sorting) | Added `findByName`, `findByNameContaining`, and `findByEmail` derived queries plus `Pageable` (`/students/page`) and `Sort` (`/students/sort/name`) endpoints. |
-| **Exp 6** | [Experiment-06-One-to-Many-Student-Course](./experiments/Experiment-06-One-to-Many-Student-Course) | Created `Course` entity with `@ManyToOne`, linked `Student` with `@OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)`, added `@JsonManagedReference` / `@JsonBackReference`, and exposed `/courses` and `POST /students/{studentId}/courses`. |
-| **Exp 7** | [Experiment-07-Validation-Exception-Handling](./experiments/Experiment-07-Validation-Exception-Handling) | Added `@NotBlank` and `@Email` constraints, enabled `@Valid` in controller `POST`/`PUT` methods, and created `GlobalExceptionHandler` (`@RestControllerAdvice`) to return clean HTTP `400 Bad Request` JSON responses. |
-| **Exp 8** | [Experiment-08-cURL-and-MockMvc-Testing](./experiments/Experiment-08-cURL-and-MockMvc-Testing) | Configured `AUTO_INCREMENT` ID generation (`@GeneratedValue(strategy = GenerationType.IDENTITY)` with `Integer id`), tested full CRUD lifecycle via cURL, and wrote MockMvc tests in `StudentManagementApplicationTests`. |
-| **Exp 9** | [Experiment-09-Spring-Security-Basic-Auth](./experiments/Experiment-09-Spring-Security-Basic-Auth) | Added `spring-boot-starter-security`, configured `SecurityConfig` with HTTP Basic Authentication, permitted public `GET /hello`, protected all other endpoints, and verified `200`/`401` responses. |
+| **Exp 1** | [Experiment-01-Setup](./Experiment-01-Setup) | Initialized Maven project with Spring Web & DevTools, configured `server.port=8081` and Git repository. |
+| **Exp 2** | [Experiment-02-Basic-REST-API](./Experiment-02-Basic-REST-API) | Created `Student` POJO and `HelloController` exposing `/hello`, `/student`, and `/students`. |
+| **Exp 3** | [Experiment-03-In-Memory-CRUD](./Experiment-03-In-Memory-CRUD) | Added `GET`, `POST`, `PUT`, and `DELETE` endpoints with `@PathVariable`, `@RequestBody`, and `ResponseEntity` status handling. |
+| **Exp 4** | [Experiment-04-MySQL-JPA](./Experiment-04-MySQL-JPA) | Connected MySQL (`studentdb`), converted `Student` to a `@Entity` mapped to `students`, created `StudentRepository`, and persisted CRUD operations to MySQL. |
+| **Exp 5** | [Experiment-05-JPA-Queries-Pagination-Sorting](./Experiment-05-JPA-Queries-Pagination-Sorting) | Added `findByName`, `findByNameContaining`, and `findByEmail` derived queries plus `Pageable` (`/students/page`) and `Sort` (`/students/sort/name`) endpoints. |
+| **Exp 6** | [Experiment-06-One-to-Many-Student-Course](./Experiment-06-One-to-Many-Student-Course) | Created `Course` entity with `@ManyToOne`, linked `Student` with `@OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)`, added `@JsonManagedReference` / `@JsonBackReference`, and exposed `/courses` and `POST /students/{studentId}/courses`. |
+| **Exp 7** | [Experiment-07-Validation-Exception-Handling](./Experiment-07-Validation-Exception-Handling) | Added `@NotBlank` and `@Email` constraints, enabled `@Valid` in controller `POST`/`PUT` methods, and created `GlobalExceptionHandler` (`@RestControllerAdvice`) to return clean HTTP `400 Bad Request` JSON responses. |
+| **Exp 8** | [Experiment-08-cURL-and-MockMvc-Testing](./Experiment-08-cURL-and-MockMvc-Testing) | Configured `AUTO_INCREMENT` ID generation (`@GeneratedValue(strategy = GenerationType.IDENTITY)` with `Integer id`), tested full CRUD lifecycle via cURL, and wrote MockMvc tests in `StudentManagementApplicationTests`. |
+| **Exp 9** | [Experiment-09-Spring-Security-Basic-Auth](./Experiment-09-Spring-Security-Basic-Auth) | Added `spring-boot-starter-security`, configured `SecurityConfig` with HTTP Basic Authentication, permitted public `GET /hello`, protected all other endpoints, and verified `200`/`401` responses. |
 
 *(Note: Experiments 10 and 11 covering Docker/deployment are excluded as instructed.)*
 
